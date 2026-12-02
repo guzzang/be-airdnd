@@ -18,6 +18,7 @@ import kr.kro.airbob.domain.accommodation.entity.*;
 import kr.kro.airbob.domain.accommodation.repository.*;
 import kr.kro.airbob.domain.member.Member;
 import kr.kro.airbob.domain.member.MemberRepository;
+import kr.kro.airbob.domain.reservation.common.ReservationStatus;
 import kr.kro.airbob.domain.reservation.entity.ReservedDate;
 import kr.kro.airbob.domain.reservation.repository.ReservedDateRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -468,6 +469,7 @@ public class AccommodationIntegrationTest {
             reservedDateRepository.save(ReservedDate.builder()
                     .accommodation(accommodation)
                     .reservedAt(date)
+                    .status(ReservationStatus.COMPLETED)
                     .build());
         }
     }
