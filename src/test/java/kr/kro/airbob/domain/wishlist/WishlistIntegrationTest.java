@@ -62,6 +62,8 @@ class WishlistIntegrationTest {
 		registry.add("spring.flyway.url", mysql::getJdbcUrl);
 		registry.add("spring.flyway.user", mysql::getUsername);
 		registry.add("spring.flyway.password", mysql::getPassword);
+
+		registry.add("search.enabled", () -> "false");
 	}
 
 	@Autowired
