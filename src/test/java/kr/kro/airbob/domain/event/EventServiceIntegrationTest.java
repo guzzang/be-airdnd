@@ -43,6 +43,7 @@ class EventServiceIntegrationTest {
     static void setRedisProperties(DynamicPropertyRegistry registry) {
         registry.add("spring.data.redis.host", redisContainer::getHost);
         registry.add("spring.data.redis.port", () -> redisContainer.getMappedPort(6379));
+        registry.add("search.enabled", () -> "false");
     }
 
     @Autowired

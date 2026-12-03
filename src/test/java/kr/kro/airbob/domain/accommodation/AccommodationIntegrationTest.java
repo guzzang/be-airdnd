@@ -18,6 +18,7 @@ import kr.kro.airbob.domain.accommodation.entity.*;
 import kr.kro.airbob.domain.accommodation.repository.*;
 import kr.kro.airbob.domain.member.Member;
 import kr.kro.airbob.domain.member.MemberRepository;
+import kr.kro.airbob.domain.reservation.common.ReservationStatus;
 import kr.kro.airbob.domain.reservation.entity.ReservedDate;
 import kr.kro.airbob.domain.reservation.repository.ReservedDateRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -79,6 +80,8 @@ public class AccommodationIntegrationTest {
         registry.add("spring.flyway.url", mysql::getJdbcUrl);
         registry.add("spring.flyway.user", mysql::getUsername);
         registry.add("spring.flyway.password", mysql::getPassword);
+
+        registry.add("search.enabled", () -> "false");
     }
 
     @BeforeEach
@@ -199,7 +202,7 @@ public class AccommodationIntegrationTest {
         // 주소 정보 확인
         Address newAddress = updated.getAddress();
         assertThat(newAddress.getCity()).isEqualTo("Busan");
-        assertThat(newAddress.getPostalCode()).isEqualTo(54321);
+        assertThat(newAddress.getPostalCode()).isEqualTo("54321");
         assertThat(newAddress.getDetail()).isEqualTo("202");
 
         // 점유 정책 정보 확인
@@ -466,6 +469,7 @@ public class AccommodationIntegrationTest {
             reservedDateRepository.save(ReservedDate.builder()
                     .accommodation(accommodation)
                     .reservedAt(date)
+                    .status(ReservationStatus.COMPLETED)
                     .build());
         }
     }
